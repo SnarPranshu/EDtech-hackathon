@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeCrafters - Gamify Your Productivity</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app">
+        <!-- Main App -->
+        <div id="main-app">
+            <!-- Sidebar Navigation -->
+            <nav id="sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-gamepad"></i>
+                        <h2>CodeCrafters</h2>
+                    </div>
+                    <button id="sidebar-toggle" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-links">
+                    <li class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li class="nav-item" data-page="focus-timer">
+                        <i class="fas fa-clock"></i>
+                        <span>Focus Timer</span>
+                    </li>
+                    <li class="nav-item" data-page="missions">
+                        <i class="fas fa-tasks"></i>
+                        <span>Missions</span>
+                    </li>
+                    <li class="nav-item" data-page="rewards">
+                        <i class="fas fa-gem"></i>
+                        <span>Reward Store</span>
+                    </li>
+                </ul>
+                
+                <div class="user-profile">
+                    <div class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=Coder&background=9b5cff&color=fff" alt="User Avatar" id="user-avatar">
+                    </div>
+                    <div class="user-info">
+                        <h4 id="username-display">CodeCrafter</h4>
+                        <p>Level <span id="user-level">1</span> • <span id="user-xp">0</span> XP</p>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Main Content -->
+            <main id="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page">
+                    <!-- Header -->
+                    <header class="dashboard-header">
+                        <h1>Welcome back, <span id="user-name">Student</span>! <span id="user-title" class="user-title">Novice Coder</span></h1>
+                        <div class="header-actions">
+                            <button id="daily-spin-btn" class="btn btn-primary">
+                                <i class="fas fa-sync-alt"></i> Daily Spin
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Stats Overview -->
+                    <section class="stats-grid">
+                        <!-- XP Card -->
+                        <div class="stat-card xp-card">
+                            <div class="stat-header">
+                                <h3>Your Level</h3>
+                                <span class="level-badge">Level <span id="user-level">1</span></span>
+                            </div>
+                            <div class="xp-bar-container">
+                                <div class="xp-bar">
+                                    <div class="xp-progress" style="width: 0%"></div>
+                                </div>
+                                <div class="xp-text">
+                                    <span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP
+                                </div>
+                            </div>
+                            <div class="streak-counter">
+                                <i class="fas fa-fire"></i> <span id="streak-count">0</span> day streak
+                            </div>
+                        </div>
+
+                        <!-- Role Card -->
+                        <div class="stat-card role-card">
+                            <div class="stat-header">
+                                <h3>Your Role</h3>
+                                <i id="role-icon" class="fas fa-user"></i>
+                            </div>
+                            <div id="role-name" class="role-name">Select a Role</div>
+                            <div id="role-description" class="role-description">Choose your role to unlock special abilities</div>
+                            <button id="change-role-btn" class="btn btn-outline btn-small">
+                                <i class="fas fa-sync"></i> Change Role
+                            </button>
+                        </div>
+
+                        <!-- Streak Card -->
+                        <div class="stat-card streak-card">
+                            <div class="stat-header">
+                                <h3>Current Streak</h3>
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="streak-visual">
+                                <div class="streak-days">
+                                    <div class="streak-day">S</div>
+                                    <div class="streak-day">M</div>
+                                    <div class="streak-day">T</div>
+                                    <div class="streak-day">W</div>
+                                    <div class="streak-day active">T</div>
+                                    <div class="streak-day">F</div>
+                                    <div class="streak-day">S</div>
+                                </div>
+                                <div class="streak-status" id="streak-status">
+                                    Keep going! 2 more days until next reward
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Quick Actions -->
+                    <section class="quick-actions-section">
+                        <div class="quick-actions-container">
+                            <button class="action-btn" data-action="start-focus">
+                                <i class="fas fa-play"></i> Start Focus
+                            </button>
+                            <button class="action-btn" data-action="view-missions">
+                                <i class="fas fa-tasks"></i> Missions
+                            </button>
+                            <button class="action-btn" data-action="shop-rewards">
+                                <i class="fas fa-gift"></i> Rewards
+                            </button>
+                            <button class="action-btn" data-action="time-warp">
+                                <i class="fas fa-hourglass-half"></i> Time Warp
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Current Mission -->
+                    <section class="current-mission">
+                        <div class="section-header">
+                            <h2>Your Current Mission</h2>
+                            <button id="view-all-missions" class="btn-text">View All</button>
+                        </div>
+                        <div class="mission-card">
+                            <div class="mission-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="mission-details">
+                                <h3 id="current-mission-title">Complete Your First Focus Session</h3>
+                                <div class="mission-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: 30%"></div>
+                                    </div>
+                                    <span class="progress-text">30% Complete</span>
+                                </div>
+                                <div class="mission-reward">
+                                    <i class="fas fa-star"></i> +50 XP
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-small">View</button>
+                        </div>
+                    </section>
+
+                    <!-- Recent Activity -->
+                    <section class="recent-activity">
+                        <div class="section-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-check-circle success"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-text">Completed "30-Minute Focus Session"</div>
+                                    <div class="activity-meta">+25 XP • 2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-trophy primary"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-text">Level Up! You're now Level 2</div>
+                                    <div class="activity-meta">3 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-gem accent"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-text">Unlocked "Early Bird" Achievement</div>
+                                    <div class="activity-meta">1 day ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Focus Timer Page -->
+                <div id="focus-timer-page" class="page hidden">
+                    <div class="focus-container">
+                        <h1>Focus Timer</h1>
+                        <div class="timer-display">
+                            <div class="time-left" id="time-display">25:00</div>
+                            <div class="timer-progress">
+                                <div class="progress-circle">
+                                    <svg class="progress-ring" width="300" height="300">
+                                        <circle class="progress-ring-circle" stroke="#ffc4d6" stroke-width="10" fill="transparent" r="140" cx="150" cy="150"/>
+                                        <circle class="progress-ring-circle progress-ring-progress" stroke="#ff7a9e" stroke-width="10" fill="transparent" r="140" cx="150" cy="150" style="stroke-dashoffset: 879.645943005142"/>
+                                    </svg>
+                                    <div class="timer-controls">
+                                        <button id="start-timer" class="timer-btn">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button id="pause-timer" class="timer-btn hidden">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                        <button id="reset-timer" class="timer-btn">
+                                            <i class="fas fa-redo"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="timer-presets">
+                            <button class="preset-btn" data-minutes="25">Pomodoro (25m)</button>
+                            <button class="preset-btn" data-minutes="45">Deep Work (45m)</button>
+                            <button class="preset-btn" data-minutes="15">Quick Focus (15m)</button>
+                        </div>
+                        
+                        <div class="focus-stats">
+                            <div class="stat-box">
+                                <i class="fas fa-fire"></i>
+                                <span class="stat-value" id="current-streak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-check-circle"></i>
+                                <span class="stat-value" id="sessions-today">0</span>
+                                <span class="stat-label">Today</span>
+                            </div>
+                            <div class="stat-box">
+                                <i class="fas fa-star"></i>
+                                <span class="stat-value" id="total-xp">0</span>
+                                <span class="stat-label">Total XP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Missions Page -->
+                <div id="missions-page" class="page hidden">
+                    <div class="missions-container">
+                        <h1>Your Missions</h1>
+                        
+                        <div class="missions-tabs">
+                            <button class="tab-btn active" data-tab="daily">Daily</button>
+                            <button class="tab-btn" data-tab="weekly">Weekly</button>
+                            <button class="tab-btn" data-tab="achievements">Achievements</button>
+                        </div>
+                        
+                        <div class="missions-list" id="daily-missions">
+                            <div class="mission-item">
+                                <div class="mission-info">
+                                    <h3>Complete a Focus Session</h3>
+                                    <p>Focus for at least 25 minutes</p>
+                                    <div class="mission-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 30%"></div>
+                                        </div>
+                                        <span>1/3</span>
+                                    </div>
+                                </div>
+                                <div class="mission-reward">
+                                    <span class="xp-reward">+50 XP</span>
+                                    <button class="claim-btn">Claim</button>
+                                </div>
+                            </div>
+                            
+                            <div class="mission-item">
+                                <div class="mission-info">
+                                    <h3>Morning Routine</h3>
+                                    <p>Start a focus session before 9 AM</p>
+                                    <div class="mission-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 0%"></div>
+                                        </div>
+                                        <span>0/1</span>
+                                    </div>
+                                </div>
+                                <div class="mission-reward">
+                                    <span class="xp-reward">+30 XP</span>
+                                    <button class="claim-btn" disabled>Locked</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="missions-list hidden" id="weekly-missions">
+                            <div class="mission-item">
+                                <div class="mission-info">
+                                    <h3>Consistent Coder</h3>
+                                    <p>Complete 5 focus sessions this week</p>
+                                    <div class="mission-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 40%"></div>
+                                        </div>
+                                        <span>2/5</span>
+                                    </div>
+                                </div>
+                                <div class="mission-reward">
+                                    <span class="xp-reward">+150 XP</span>
+                                    <button class="claim-btn">Claim</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="missions-list hidden" id="achievements-list">
+                            <div class="mission-item">
+                                <div class="mission-info">
+                                    <h3>First Steps</h3>
+                                    <p>Complete your first focus session</p>
+                                    <div class="mission-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 100%"></div>
+                                        </div>
+                                        <span>Completed</span>
+                                    </div>
+                                </div>
+                                <div class="mission-reward">
+                                    <span class="xp-reward">+100 XP</span>
+                                    <button class="claim-btn claimed">
+                                        <i class="fas fa-check"></i> Claimed
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rewards Page -->
+                <div id="rewards-page" class="page hidden">
+                    <div class="rewards-container">
+                        <h1>Reward Store</h1>
+                        <div class="xp-balance">
+                            <i class="fas fa-star"></i>
+                            <span>Your XP: <strong id="xp-balance">0</strong></span>
+                        </div>
+                        
+                        <div class="rewards-grid">
+                            <div class="reward-item">
+                                <div class="reward-icon">
+                                    <i class="fas fa-hourglass-half"></i>
+                                </div>
+                                <h3>Time Warp (6h)</h3>
+                                <p>Extend a deadline by 6 hours</p>
+                                <div class="reward-footer">
+                                    <span class="reward-cost">150 XP</span>
+                                    <button class="btn btn-primary btn-small">Buy</button>
+                                </div>
+                            </div>
+                            
+                            <div class="reward-item">
+                                <div class="reward-icon">
+                                    <i class="fas fa-mug-hot"></i>
+                                </div>
+                                <h3>Coffee Break</h3>
+                                <p>Unlock a 10-minute break</p>
+                                <div class="reward-footer">
+                                    <span class="reward-cost">75 XP</span>
+                                    <button class="btn btn-primary btn-small">Buy</button>
+                                </div>
+                            </div>
+                            
+                            <div class="reward-item">
+                                <div class="reward-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h3>Custom Theme</h3>
+                                <p>Unlock a special theme</p>
+                                <div class="reward-footer">
+                                    <span class="reward-cost">300 XP</span>
+                                    <button class="btn btn-primary btn-small">Buy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- XP Bar -->
+            <div class="xp-bar">
+                <div class="xp-progress" id="xp-progress">
+                    <div class="xp-fill" id="xp-fill"></div>
+                </div>
+                <div class="xp-info">
+                    <span>Level <span id="level-display">1</span></span>
+                    <span><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</span>
+                </div>
+            </div>
+            
+            <!-- Toast Notifications -->
+            <div id="toast-container"></div>
+        </div>
+    </div>
+    
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+    
+    <!-- App Scripts -->
+    <script src="./src/scripts/app.js"></script>
+    <script src="./src/scripts/ui.js"></script>
+    <script src="./src/scripts/ui-interactions.js"></script>
+    
+    <style>
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ffd6e0;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal h2 {
+            color: #ff7a9e;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        
+        .modal p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+        
+        .roles-grid, .time-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .role-option, .time-option {
+            background: #fff9fb;
+            border: 2px solid #ffd1dc;
+            border-radius: 0.75rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .role-option:hover, .time-option:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 12px rgba(255, 155, 179, 0.2);
+            border-color: #ff9bb3;
+            background: #fff5f9;
+        }
+        
+        .role-option i {
+            font-size: 2rem;
+            color: #ff9bb3;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        
+        .role-option h3, .time-amount {
+            font-size: 1.1rem;
+            color: #ff7a9e;
+            margin: 0.5rem 0;
+        }
+        
+        .role-option p, .xp-cost {
+            font-size: 0.9rem;
+            color: #8a8a8a;
+            margin: 0.25rem 0 0;
+        }
+        
+        .time-option {
+            padding: 1rem;
+        }
+        
+        .time-amount {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .xp-cost {
+            color: #ff9bb3;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            width: 100%;
+            margin-top: 1rem;
+            background: #f0f0f0;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .close-modal:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Confetti effect */
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff9bb3;
+            opacity: 0.8;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 1001;
+            pointer-events: none;
+        }
+        
+        /* Reward animation */
+        @keyframes reward-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 155, 179, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 155, 179, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 155, 179, 0); }
+        }
+        
+        .reward-given {
+            animation: reward-pulse 1s infinite;
+            background: #a8e6cf !important;
+            border-color: #7fdbb4 !important;
+        }
+        
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            max-width: 300px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid #a8e6cf;
+        }
+        
+        .toast.error {
+            border-left: 4px solid #ffaaa5;
+        }
+        
+        .toast i {
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+        
+        .toast.success i { color: #7fdbb4; }
+        .toast.error i { color: #ff7e79; }
+    </style>
+</body>
+</html>
